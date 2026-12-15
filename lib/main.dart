@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const V = [
@@ -82,10 +83,20 @@ final DP = [
 ];
 
 const NM = ['دافي', 'سخن', 'نار', 'رومانسي', 'نار جداً', 'عن بعد', 'شهر العسل', 'بعد الخناقة'];
-const EM = ['☕', '🔥', '🌋', '💞', '☄️', '📱', '🏝️', '🕊️'];
+const EM = [
+  FontAwesomeIcons.mugHot,
+  FontAwesomeIcons.fire,
+  FontAwesomeIcons.volcano,
+  FontAwesomeIcons.heart,
+  FontAwesomeIcons.meteor,
+  FontAwesomeIcons.mobileScreen,
+  FontAwesomeIcons.umbrellaBeach,
+  FontAwesomeIcons.dove,
+];
 const DESC = ['همسات وبوسات ومساج', 'لمس وخيالات مثيرة', 'جريء جداً', 'حب وكلام حلو وحضن', 'من غير حدود', 'للأزواج البعاد', 'ليالي الشهر الأول', 'صلح وحنية بعد الزعل'];
 const ORDER = [3, 0, 1, 2, 4];
-const DIS = ['ليلتنا (الأصلي)', 'الحاسبة 🧮', 'الملاحظات 📝', 'الطقس ⛅'];
+const DIS = ['ليلتنا (الأصلي)', 'الحاسبة', 'الملاحظات', 'الطقس'];
+const DISI = [FontAwesomeIcons.heart, FontAwesomeIcons.calculator, FontAwesomeIcons.noteSticky, FontAwesomeIcons.cloudSun];
 const SL = ['مفاجأة!', 'القدر قرّر:', 'كارت نادر:', 'الحظ بيقول:', 'حظك النهاردة:'];
 const SA = [
   'بدّلوا الأدوار في الكارت الجاي.',
@@ -369,7 +380,7 @@ class _S extends State<Root> {
           pick = false;
           wild = true;
           tag = 'النهاية';
-          txt = 'الليلة خلصت... بس الحب لسه. 💞';
+          txt = 'الليلة خلصت... بس الحب لسه.';
         });
         return;
       }
@@ -501,7 +512,7 @@ class _S extends State<Root> {
     setState(() => dice = gen(s, true, fem[cur], fem[1 - cur]).replaceAll('{a}', P[cur]).replaceAll('{b}', P[1 - cur]));
   }
 
-  Widget btn(String t, VoidCallback f, {bool main = false, bool sel = false}) => Padding(
+  Widget btn(String t, VoidCallback f, {bool main = false, bool sel = false, IconData? ic}) => Padding(
         padding: const EdgeInsets.all(4),
         child: FilledButton(
           onPressed: f,
@@ -512,7 +523,15 @@ class _S extends State<Root> {
             side: BorderSide(color: sel ? gold : (main ? rose : const Color(0xFF4A1A2A)), width: 1.5),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           ),
-          child: Text(t, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, fontVariations: [FontVariation('wght', 800)])),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (ic != null) FaIcon(ic, size: 18),
+              if (ic != null && t.isNotEmpty) const SizedBox(width: 10),
+              if (t.isNotEmpty) Flexible(child: Text(t, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, fontVariations: [FontVariation('wght', 800)]))),
+            ],
+          ),
         ),
       );
 
@@ -521,8 +540,8 @@ class _S extends State<Root> {
         child: Text(t, style: const TextStyle(fontSize: 30, fontFamily: 'Lalezar', color: gold)),
       );
 
-  Widget chip(int i, String t) => ChoiceChip(
-        label: Text(t),
+  Widget chip(int i, String t, IconData ic) => ChoiceChip(
+        label: Row(mainAxisSize: MainAxisSize.min, children: [FaIcon(ic, size: 14, color: Colors.white), const SizedBox(width: 8), Text(t)]),
         selected: deck == i,
         onSelected: (_) => setState(() => deck = i),
         selectedColor: const Color(0x55F0B95A),
@@ -584,7 +603,7 @@ class _S extends State<Root> {
           Row(children: [
             h('مين بيلعب؟'),
             const Spacer(),
-            IconButton(onPressed: () { prev = 1; go(8); }, icon: const Icon(Icons.settings, color: gold)),
+            IconButton(onPressed: () { prev = 1; go(8); }, icon: const FaIcon(FontAwesomeIcons.gear, size: 20, color: gold)),
           ]),
           TextField(controller: c1, maxLength: 20, decoration: InputDecoration(hintText: fem[0] ? 'اسم الشريكة الأولى' : 'اسم الشريك الأول (الراجل)', counterText: '', border: const OutlineInputBorder())),
           const SizedBox(height: 8),
@@ -592,24 +611,31 @@ class _S extends State<Root> {
           SwitchListTile(value: fem[0], onChanged: (v) => setState(() => fem = [v, !v]), title: const Text('اعكس: الأول بنت والتاني راجل')),
           h('المستوى'),
           Wrap(spacing: 8, runSpacing: 4, children: [
-            chip(-1, '🎲 متدرج'),
-            for (final i in ORDER) chip(i, '${EM[i]} ${NM[i]}'),
+            chip(-1, 'متدرج', FontAwesomeIcons.diceD6),
+            for (final i in ORDER) chip(i, NM[i], EM[i]),
           ]),
           h('حزم خاصة'),
-          Wrap(spacing: 8, runSpacing: 4, children: [for (final i in [5, 6, 7]) chip(i, '${EM[i]} ${NM[i]}')]),
+          Wrap(spacing: 8, runSpacing: 4, children: [for (final i in [5, 6, 7]) chip(i, NM[i], EM[i])]),
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(deck < 0 ? 'يبدأ رومانسي ويسخن شوية شوية لحد نار جداً' : DESC[deck], style: const TextStyle(color: mute)),
           ),
           SwitchListTile(value: choose, onChanged: (v) => setState(() => choose = v), title: const Text('الواحد يختار: سؤال ولا تحدي')),
-          SizedBox(width: double.infinity, child: btn('يلا نولّع 🔥', () => start(false), main: true)),
-          SizedBox(width: double.infinity, child: btn('الليلة الكاملة 📖 (قصة بـ8 فصول)', () => start(true))),
+          SizedBox(width: double.infinity, child: btn('يلا نولّع', () => start(false), main: true, ic: FontAwesomeIcons.fire)),
+          SizedBox(width: double.infinity, child: btn('الليلة الكاملة (قصة بـ8 فصول)', () => start(true), ic: FontAwesomeIcons.bookOpen)),
         ]);
       case 2:
         return Column(children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('الدور على ${P[cur]}', style: const TextStyle(fontSize: 24, fontFamily: 'Lalezar', color: gold)),
-            Text(story ? 'فصل ${min(ch + 1, CH.length)}/${CH.length}' : 'كارت ${pick ? n + 1 : n} · ${EM[lv]} ${NM[lv]}', style: const TextStyle(color: mute)),
+            story
+                ? Text('فصل ${min(ch + 1, CH.length)}/${CH.length}', style: const TextStyle(color: mute))
+                : Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text('كارت ${pick ? n + 1 : n} · ', style: const TextStyle(color: mute)),
+                    FaIcon(EM[lv], size: 14, color: mute),
+                    const SizedBox(width: 6),
+                    Text(NM[lv], style: const TextStyle(color: mute)),
+                  ]),
           ]),
           if (story) Padding(padding: const EdgeInsets.only(top: 6), child: LinearProgressIndicator(value: ch / CH.length, color: rose, backgroundColor: const Color(0xFF4A1A2A))),
           AnimatedSwitcher(
@@ -636,7 +662,7 @@ class _S extends State<Root> {
             Row(children: [
               Expanded(child: btn('اتنفذ +١', done, main: true)),
               Expanded(child: btn('تخطي', skip)),
-              Expanded(child: btn(fav.contains(txt) ? '✓' : '♥', save)),
+              Expanded(child: btn('', save, ic: fav.contains(txt) ? FontAwesomeIcons.check : FontAwesomeIcons.heart)),
             ]),
         ]);
       case 3:
@@ -654,7 +680,7 @@ class _S extends State<Root> {
       case 5:
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           h('المفضلة'),
-          if (fav.isEmpty) const Text('لسه مفيش كروت. اضغط ♥ على أي كارت يعجبك.', style: TextStyle(color: mute)),
+          if (fav.isEmpty) const Text.rich(TextSpan(style: TextStyle(color: mute), children: [TextSpan(text: 'لسه مفيش كروت. اضغط '), WidgetSpan(alignment: PlaceholderAlignment.middle, child: FaIcon(FontAwesomeIcons.heart, size: 14, color: rose)), TextSpan(text: ' على أي كارت يعجبك.')])),
           for (final f in fav) Container(width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 12), decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFF4A1A2A)))), child: Text(f)),
         ]);
       case 8:
@@ -662,7 +688,7 @@ class _S extends State<Root> {
           h('الإعدادات'),
           const Text('الخصوصية: غيّر اسم وأيقونة التطبيق على شاشة الموبايل', style: TextStyle(color: mute)),
           const SizedBox(height: 8),
-          for (var i = 0; i < DIS.length; i++) SizedBox(width: double.infinity, child: btn(DIS[i], () => setDis(i), sel: dis == i)),
+          for (var i = 0; i < DIS.length; i++) SizedBox(width: double.infinity, child: btn(DIS[i], () => setDis(i), sel: dis == i, ic: DISI[i])),
           const SizedBox(height: 8),
           SizedBox(width: double.infinity, child: btn('مسح المفضلة', clearFav)),
           h('عن التطبيق'),
@@ -700,7 +726,7 @@ class _S extends State<Root> {
               backgroundColor: bg,
               title: Image.asset('assets/images/logo.png', height: 34),
               actions: [
-                IconButton(onPressed: () { prev = scr; go(8); }, icon: const Icon(Icons.settings, color: mute)),
+                IconButton(onPressed: () { prev = scr; go(8); }, icon: const FaIcon(FontAwesomeIcons.gear, size: 20, color: mute)),
                 TextButton(onPressed: () => go(3), child: const Text('فاصل', style: TextStyle(color: gold, fontWeight: FontWeight.w800))),
               ],
             )
@@ -714,10 +740,10 @@ class _S extends State<Root> {
               currentIndex: tabs.indexOf(scr),
               onTap: (i) => go(tabs[i]),
               items: const [
-                BottomNavigationBarItem(icon: Icon(Icons.style), label: 'الكروت'),
-                BottomNavigationBarItem(icon: Icon(Icons.casino), label: 'النرد'),
-                BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'المفضلة'),
-                BottomNavigationBarItem(icon: Icon(Icons.emoji_events), label: 'النتيجة'),
+                BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.layerGroup, size: 20), label: 'الكروت'),
+                BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.dice, size: 20), label: 'النرد'),
+                BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.heart, size: 20), label: 'المفضلة'),
+                BottomNavigationBarItem(icon: FaIcon(FontAwesomeIcons.trophy, size: 20), label: 'النتيجة'),
               ],
             )
           : null,
