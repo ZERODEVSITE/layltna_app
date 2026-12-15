@@ -40,30 +40,113 @@ const W = [
   'كارت مفاجأة: {a} يرقص لـ{b} رقصة بطيئة وإنت تختار الأغنية.',
 ];
 
+final DV = [
+  ...V,
+  ['بوس', 'دلّك', 'مسّد على', 'اطبع بوسة على'],
+  ['بوس بجرأة', 'عضّ', 'داعب بلسانك', 'دلّك بزيت ساخن', 'اضغط بقوة على', 'اتحكم في'],
+  ['ابعت لـ{b} رسالة صوتية بتوصف فيها', 'اكتب لـ{b} رسالة جريئة بتوصف فيها', 'قول لـ{b} في مكالمة الفيديو', 'اهمس لـ{b} في التليفون عن'],
+  ['بوس', 'دلّك بزيت', 'داعب', 'مسّد على', 'عضّ بخفة'],
+  ['بوس', 'مسّد على', 'اطبع بوسة على', 'دلّك'],
+];
+final DA = [
+  ...A,
+  ['إيد', 'وش', 'كتف', 'شعر', 'جبهة', 'خد'],
+  ['رقبة', 'صدر', 'بطن', 'فخد', 'ضهر', 'داخل فخد', 'سُرّة', 'كتف'],
+  ['أكتر لمسة بتوحشك', 'أول بوسة هتديها له لما تتقابلوا', 'الليلة اللي نفسك تقضيها معاه', 'اللبس اللي هتلبسه له', 'أكتر حاجة وحشاك فيه', 'أجرأ حاجة جت في بالك عنه'],
+  ['رقبة', 'كتف', 'ضهر', 'إيد', 'فخد', 'وسط'],
+  ['إيد', 'جبهة', 'كتف', 'خد', 'راس', 'ضهر'],
+];
+final DT = [
+  ...T,
+  ['لمدة دقيقة وإنت بتبص في عينيه', 'وقول له أحلى كلمة في قلبك', 'من غير كلام وبحب', 'وإنتوا بتسمعوا أغنية بتحبوها', 'وإنت بتحكيله ذكرى حلوة'],
+  ['لحد ما يترجّاك تكمل', 'وإنت اللي بتأمر وهو بس بينفّذ', 'وهو معصوب العينين ومش عارف الجاي', 'ببطء يجنّن', 'لمدة ٣ دقايق من غير كلام'],
+  ['بصوت واطي', 'من غير ما تتكسف', 'وإنت بتبص في الكاميرا', 'في أقل من دقيقة'],
+  ['وإنتوا على البلكونة', 'وإنتوا تحت الغطا', 'قدام البحر', 'على ضوء الشموع', 'ببطء ومن غير استعجال', 'لمدة دقيقتين'],
+  ['وقول له سامحني', 'وقول له وحشتني', 'وإنت بتبص في عينيه', 'لمدة دقيقتين من غير ما تتكلموا', 'وقول له أنا بحبك أكتر من أي خناقة', 'وإنتوا بتضحكوا'],
+];
+final DS = [
+  ...SS,
+  ['احكيلي عن', 'إيه أحلى حاجة في', 'فكّرني بتفاصيل', 'إيه اللي بيفكّرك بيّا في', 'إيه أجمل ذكرى عن'],
+  ['احكيلي بدون أي خجل عن', 'اعترفلي بأجرأ رغبة عن', 'إيه أكتر حاجة بتخليك تفقد السيطرة في', 'قولي بالتفصيل أجرأ حاجة نفسك فيها عن', 'إيه الحاجة اللي بتتخيلها وبتتكسف تقولها عن'],
+  ['احكيلي عن', 'إيه أكتر حاجة وحشاك في', 'إيه اللي بتعمله لما بتفتقد', 'فكّرني بتفاصيل', 'إيه أحلى حاجة في'],
+  ['احكيلي عن', 'إيه أحلى حاجة في', 'إيه رأيك في', 'تخيّل معايا', 'إيه اللي نفسك نعمله في'],
+  ['احكيلي إيه اللي ضايقك في', 'إيه اللي كنت محتاجه مني في', 'إيه رأيك الصريح في', 'إيه أكتر حاجة بتحبها فيا رغم', 'فكّرني بتفاصيل'],
+];
+final DP = [
+  ...TP,
+  ['أول مرة اتقابلنا', 'أول كلمة حب', 'أول هدية', 'أحلى سفرية', 'بيتنا في المستقبل', 'كلمة بحبك', 'أول مرة غيرت', 'حاجة صغيرة عملتها وفرحتك', 'أغنيتنا', 'أحلى مفاجأة'],
+  ['لعب الأدوار', 'الأوامر والطاعة', 'الأماكن الممنوعة', 'الصوت العالي', 'الكلام الجريء', 'المفاجآت في نص الليل', 'الإيدين المربوطة', 'السيطرة الكاملة', 'الجنس في مكان غريب', 'الليلة اللي من غير حدود'],
+  ['صوتي', 'رسايلنا', 'مكالمات الفيديو', 'أول مرة اتقابلنا', 'اللحظة اللي هنتقابل فيها', 'الأيام اللي فاتت', 'ضحكتي', 'حضني', 'ريحتي', 'أول بوسة'],
+  ['أول صباح مع بعض', 'بيت جديد', 'ليلة الدخلة', 'سفرية أحلام', 'العشا على الشاطئ', 'الغطس سوا', 'الصبح في السرير', 'الفندق الفخم', 'الهدايا السرية', 'الصور التذكارية'],
+  ['خناقة امبارح', 'طريقتي وقت الغضب', 'صمتي', 'كلامي الجارح', 'الغيرة', 'الاعتذار', 'اللحظة اللي غلطت فيها', 'كلامي', 'نظرتي ليك', 'بداية صلحنا'],
+];
+
+const NM = ['دافي', 'سخن', 'نار', 'رومانسي', 'نار جداً', 'عن بعد', 'شهر العسل', 'بعد الخناقة'];
+const EM = ['☕', '🔥', '🌋', '💞', '☄️', '📱', '🏝️', '🕊️'];
+const DESC = ['همسات وبوسات ومساج', 'لمس وخيالات مثيرة', 'جريء جداً', 'حب وكلام حلو وحضن', 'من غير حدود', 'للأزواج البعاد', 'ليالي الشهر الأول', 'صلح وحنية بعد الزعل'];
+const ORDER = [3, 0, 1, 2, 4];
+const DIS = ['ليلتنا (الأصلي)', 'الحاسبة 🧮', 'الملاحظات 📝', 'الطقس ⛅'];
+const SL = ['مفاجأة!', 'القدر قرّر:', 'كارت نادر:', 'الحظ بيقول:', 'حظك النهاردة:'];
+const SA = [
+  'بدّلوا الأدوار في الكارت الجاي.',
+  '{a} يختار تحدي لـ{b} ويتحكم فيه.',
+  'بوسة طويلة من غير كلام لحد ما حد يضحك.',
+  'كل واحد يقول للتاني حاجة بيحبها فيه ويلمس مكانها.',
+  'غمّوا عيونكم واحضنوا بعض دقيقة كاملة.',
+  '{b} يهمس لـ{a} بأكتر حاجة نفسه فيها الليلة.',
+  'اطفوا الأنوار وكملوا الجولة الجاية بالهمس بس.',
+  '{a} يرقص لـ{b} رقصة بطيئة و{b} يختار الأغنية.',
+];
+const CH = <List<Object>>[
+  [3, 'العشا', 'الليلة بدأت بشمعتين على الترابيزة. {a} و{b} قاعدين قدام بعض، والموسيقى هادية، والعيون بتتكلم أكتر من الكلام.'],
+  [3, 'الحكايات', 'الكلام بقى أخف، والذكريات بدأت تطلع واحدة ورا التانية. ضحكة هنا، ونظرة طويلة هناك.'],
+  [0, 'الرقصة', '{a} قام ومد إيده لـ{b}. رقصة بطيئة، والدنيا كلها وقفت حواليكم.'],
+  [1, 'الغرفة', 'الأنوار اتخفضت، والمسافة بينكم بقت أقل من أي وقت. الهدوء بقى له صوت.'],
+  [2, 'الشرارة', 'أول لمسة جريئة، وكل حاجة اتغيّرت. الحرارة بتزيد، ومحدش عايز يوقف.'],
+  [2, 'النار', 'الليل بقى ليكم لوحدكم. كل لمسة بتسأل وكل نظرة بتجاوب.'],
+  [4, 'الذروة', 'من غير حدود وبكل ثقة، الليلة وصلت لأعلى نقطة ليها.'],
+  [3, 'الصبح', 'الشمس بدأت تطلع، وحضن طويل، وكلمة بحبك بصوت واطي. أحلى ليلة.'],
+];
+
 Map<String, List<String>> _build(int l) {
   final d = <String>[], q = <String>[];
-  for (final v in V[l]) {
-    for (final a in A[l]) {
-      for (final t in T[l]) {
-        d.add('$v $a {b} $t.');
+  for (final v in DV[l]) {
+    for (final a in DA[l]) {
+      for (final t in DT[l]) {
+        d.add(l == 5 ? '$v $a $t.' : '$v $a {b} $t.');
       }
     }
   }
-  for (final s in SS[l]) {
-    for (final t in TP[l]) {
+  for (final s in DS[l]) {
+    for (final t in DP[l]) {
       q.add('$s $t${s.startsWith('إيه') ? '؟' : '.'}');
     }
   }
   final r = Random(l * 97 + 13);
   d.shuffle(r);
   q.shuffle(r);
-  return {'ت': d.take(70).toList(), 'س': q.take(30).toList()};
+  return {'ت': d.take(70).toList(), 'س': q};
 }
 
-final Map<int, Map<String, List<String>>> dk = {for (var l = 0; l < 3; l++) l: _build(l)};
+final Map<int, Map<String, List<String>>> dk = {for (var l = 0; l < 8; l++) l: _build(l)};
+
+String gen(String s, bool dare, bool af, bool bf) {
+  var t = s;
+  if (dare && af) {
+    final w = t.split(' ');
+    if (!w[0].endsWith('ي')) w[0] += 'ي';
+    t = w.join(' ');
+  }
+  if (af) t = t.replaceAll('وإنت ', 'وإنتي ').replaceAll('متحكم', 'متحكمة').replaceAll('فكّرني', 'فكّريني');
+  if (bf) {
+    t = t.replaceAll('وهو ', 'وهي ').replaceAll('معصوب ', 'معصوبة ').replaceAll('عينيه', 'عينيها').replaceAll('يقولك', 'تقولك').replaceAll('يتحرك', 'تتحرك').replaceAll('نفسه', 'نفسها').replaceAll(' له ', ' لها ').replaceAll(' فيه', ' فيها').replaceAll(' عنه', ' عنها').replaceAll(' معاه', ' معاها');
+  }
+  return t;
+}
 
 const bg = Color(0xFF0B0508), wine = Color(0xFF7A0F2B), rose = Color(0xFFE11D48);
 const gold = Color(0xFFF0B95A), cream = Color(0xFFF7EBE3), ink = Color(0xFF2A0713), mute = Color(0xFFB99AA3);
+final sr = Random.secure();
 
 void main() => runApp(const App());
 
@@ -86,6 +169,130 @@ class App extends StatelessWidget {
       );
 }
 
+Path _flame() => Path()
+  ..moveTo(50, 12)
+  ..cubicTo(58, 30, 78, 38, 78, 60)
+  ..arcToPoint(const Offset(22, 60), radius: const Radius.circular(28), clockwise: true)
+  ..cubicTo(22, 47, 28, 41, 34, 33)
+  ..cubicTo(36, 41, 40, 45, 44, 47)
+  ..cubicTo(44, 36, 42, 22, 50, 12)
+  ..close();
+
+Path _inner() => Path()
+  ..moveTo(50, 44)
+  ..cubicTo(54, 53, 63, 57, 63, 68)
+  ..arcToPoint(const Offset(37, 68), radius: const Radius.circular(13), clockwise: true)
+  ..cubicTo(37, 61, 41, 58, 44, 54)
+  ..cubicTo(45, 58, 47, 60, 49, 61)
+  ..cubicTo(48, 55, 48, 50, 50, 44)
+  ..close();
+
+class SplashPainter extends CustomPainter {
+  final double t;
+  SplashPainter(this.t);
+  double e(double a, double b) => Curves.easeOutCubic.transform(((t - a) / (b - a)).clamp(0.0, 1.0));
+  @override
+  void paint(Canvas c, Size s) {
+    for (var i = 0; i < 28; i++) {
+      final q = (t * 1.3 + i * .137) % 1;
+      final x = s.width * ((i * 53) % 100) / 100 + sin(q * 6 + i) * 14;
+      final y = s.height * (1.05 - q * 1.1);
+      c.drawCircle(Offset(x, y), 1.5 + (i % 3), Paint()..color = (i.isEven ? gold : rose).withValues(alpha: (1 - q) * .7));
+    }
+    final sz = min(s.width * .6, 240.0);
+    c.save();
+    c.translate((s.width - sz) / 2, s.height * .36 - sz / 2);
+    c.scale(sz / 100);
+    final glow = e(.45, 1.0);
+    c.drawCircle(
+        const Offset(50, 55),
+        70,
+        Paint()
+          ..shader = RadialGradient(colors: [rose.withValues(alpha: .4 * glow), Colors.transparent])
+              .createShader(Rect.fromCircle(center: const Offset(50, 55), radius: 70)));
+    c.drawCircle(const Offset(50, 50), 46, Paint()..color = const Color(0xFF14060B).withValues(alpha: e(0, .3)));
+    c.drawArc(Rect.fromCircle(center: const Offset(50, 50), radius: 46), -pi / 2, 2 * pi * e(0, .35), false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round
+          ..color = gold);
+    final f = _flame();
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..color = const Color(0xFFFF6B8A);
+    for (final m in f.computeMetrics()) {
+      c.drawPath(m.extractPath(0, m.length * e(.2, .6)), stroke);
+    }
+    c.drawPath(f, Paint()..color = rose.withValues(alpha: e(.55, .8)));
+    c.save();
+    c.translate(50, 68);
+    c.scale(e(.7, .95));
+    c.translate(-50, -68);
+    c.drawPath(_inner(), Paint()..color = gold);
+    c.restore();
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(SplashPainter o) => o.t != t;
+}
+
+class Splash extends StatefulWidget {
+  final VoidCallback onDone;
+  const Splash({super.key, required this.onDone});
+  @override
+  State<Splash> createState() => _SpS();
+}
+
+class _SpS extends State<Splash> with SingleTickerProviderStateMixin {
+  late final AnimationController ac = AnimationController(vsync: this, duration: const Duration(milliseconds: 3800))
+    ..forward().whenComplete(widget.onDone);
+  @override
+  void dispose() {
+    ac.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: widget.onDone,
+        child: Scaffold(
+          body: AnimatedBuilder(
+            animation: ac,
+            builder: (c, _) {
+              final t = ac.value;
+              double e(double a, double b) => ((t - a) / (b - a)).clamp(0.0, 1.0);
+              return Container(
+                decoration: const BoxDecoration(gradient: RadialGradient(colors: [wine, bg], radius: .95, center: Alignment(0, -.3))),
+                child: Stack(children: [
+                  Positioned.fill(child: CustomPaint(painter: SplashPainter(t))),
+                  Align(
+                    alignment: const Alignment(0, .5),
+                    child: Opacity(
+                      opacity: e(.55, .85),
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - e(.55, .85))),
+                        child: const Column(mainAxisSize: MainAxisSize.min, children: [
+                          Text('ليلتنا', style: TextStyle(fontSize: 88, fontFamily: 'Lalezar', color: gold)),
+                          Text('لعبة الأزواج', style: TextStyle(color: mute, fontSize: 18)),
+                        ]),
+                      ),
+                    ),
+                  ),
+                  Align(
+                    alignment: const Alignment(0, .93),
+                    child: Opacity(opacity: e(.85, 1), child: const Text('Zero Dev · zerodev.site', style: TextStyle(color: mute, fontSize: 13))),
+                  ),
+                ]),
+              );
+            },
+          ),
+        ),
+      );
+}
+
 class Root extends StatefulWidget {
   const Root({super.key});
   @override
@@ -93,10 +300,12 @@ class Root extends StatefulWidget {
 }
 
 class _S extends State<Root> {
-  bool sp = true, choose = false, wild = false, pick = false, timing = false;
-  int scr = 0, lvl = 3, cur = 0, n = 0, dn = 0, sk = 0, secs = 0;
+  static const _chn = MethodChannel('disguise');
+  bool sp = true, choose = false, wild = false, pick = false, timing = false, story = false, intro = false, fin = false, lastW = false;
+  int scr = 0, prev = 1, deck = -1, cur = 0, n = 0, dn = 0, sk = 0, secs = 0, ch = 0, left = 0, dis = 0;
   final c1 = TextEditingController(), c2 = TextEditingController();
   List<String> P = ['أنا', 'شريكي'], fav = [];
+  List<bool> fem = [false, true];
   List<int> sc = [0, 0];
   String txt = '', tag = '', dice = 'اضغط لفّ النرد';
   Timer? tm;
@@ -106,11 +315,13 @@ class _S extends State<Root> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 2800), () {
-      if (mounted) setState(() => sp = false);
-    });
     SharedPreferences.getInstance().then((p) {
-      if (mounted) setState(() => fav = p.getStringList('lf') ?? []);
+      if (mounted) {
+        setState(() {
+          fav = p.getStringList('lf') ?? [];
+          dis = p.getInt('dis') ?? 0;
+        });
+      }
     });
   }
 
@@ -120,8 +331,9 @@ class _S extends State<Root> {
     super.dispose();
   }
 
-  int get lv => lvl < 3 ? lvl : min(2, n ~/ 8);
-  bool get hasTimer => !wild && tag == 'تحدي' && RegExp('دقيق|دقايق').hasMatch(txt);
+  int get lv => story && ch < CH.length ? CH[ch][0] as int : (deck >= 0 ? deck : ORDER[min(4, n ~/ 8)]);
+  bool get hasTimer => !wild && !intro && tag == 'تحدي' && RegExp('دقيق|دقايق').hasMatch(txt);
+
   void go(int s) {
     tm?.cancel();
     setState(() {
@@ -130,7 +342,7 @@ class _S extends State<Root> {
     });
   }
 
-  void start() {
+  void start(bool st) {
     P = [c1.text.trim().isEmpty ? 'أنا' : c1.text.trim(), c2.text.trim().isEmpty ? 'شريكي' : c2.text.trim()];
     cur = 0;
     n = 0;
@@ -138,14 +350,48 @@ class _S extends State<Root> {
     sk = 0;
     sc = [0, 0];
     stk.clear();
+    story = st;
+    ch = 0;
+    left = 0;
+    intro = false;
+    fin = false;
+    lastW = false;
     go(2);
     next();
   }
 
   void next() {
+    if (story) {
+      if (ch >= CH.length) {
+        setState(() {
+          intro = true;
+          fin = true;
+          pick = false;
+          wild = true;
+          tag = 'النهاية';
+          txt = 'الليلة خلصت... بس الحب لسه. 💞';
+        });
+        return;
+      }
+      if (left == 0) {
+        setState(() {
+          intro = true;
+          fin = false;
+          pick = false;
+          wild = true;
+          left = 2;
+          tag = 'الفصل ${ch + 1} · ${CH[ch][1]}';
+          txt = (CH[ch][2] as String).replaceAll('{a}', P[0]).replaceAll('{b}', P[1]);
+        });
+        return;
+      }
+      draw();
+      return;
+    }
     if (choose) {
       setState(() {
         pick = true;
+        intro = false;
         wild = false;
         tag = '';
         txt = '${P[cur]}، اختار: سؤال ولا تحدي؟';
@@ -169,20 +415,27 @@ class _S extends State<Root> {
     tm?.cancel();
     n++;
     String s;
-    wild = n % 7 == 0;
+    wild = !story && !lastW && sr.nextDouble() < .16;
+    lastW = wild;
     if (wild) {
-      s = W[rnd.nextInt(W.length)];
+      s = '${SL[sr.nextInt(SL.length)]} ${SA[sr.nextInt(SA.length)]}';
       tag = 'مفاجأة';
     } else {
       final k = t ?? (rnd.nextDouble() < .3 ? 'س' : 'ت');
       s = _pop(lv, k);
       tag = k == 'س' ? 'سؤال' : 'تحدي';
     }
+    s = gen(s, tag == 'تحدي', fem[cur], fem[1 - cur]).replaceAll('{a}', P[cur]).replaceAll('{b}', P[1 - cur]);
+    if (story) {
+      left--;
+      if (left == 0) ch++;
+    }
     HapticFeedback.lightImpact();
     setState(() {
       pick = false;
+      intro = false;
       timing = false;
-      txt = s.replaceAll('{a}', P[cur]).replaceAll('{b}', P[1 - cur]);
+      txt = s;
     });
   }
 
@@ -206,6 +459,24 @@ class _S extends State<Root> {
     await p.setStringList('lf', fav);
   }
 
+  Future<void> clearFav() async {
+    setState(() => fav = []);
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList('lf', []);
+  }
+
+  Future<void> setDis(int i) async {
+    try {
+      await _chn.invokeMethod('set', i);
+    } catch (_) {}
+    setState(() => dis = i);
+    final p = await SharedPreferences.getInstance();
+    await p.setInt('dis', i);
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اتغيّر. ممكن ياخد ثواني لحد ما شاشة الموبايل تتحدّث.')));
+    }
+  }
+
   void startTimer() {
     secs = txt.contains('٥ دقايق') ? 300 : txt.contains('٣ دقايق') ? 180 : txt.contains('دقيقتين') ? 120 : 60;
     timing = true;
@@ -224,9 +495,10 @@ class _S extends State<Root> {
   }
 
   void roll() {
-    final l = lv, b = P[1 - cur];
+    final l = lv;
     String r(List<String> x) => x[rnd.nextInt(x.length)];
-    setState(() => dice = '${r(V[l])} ${r(A[l])} $b ${r(T[l]).replaceAll('{b}', b)}.');
+    final s = l == 5 ? '${r(DV[l])} ${r(DA[l])} ${r(DT[l])}.' : '${r(DV[l])} ${r(DA[l])} {b} ${r(DT[l])}.';
+    setState(() => dice = gen(s, true, fem[cur], fem[1 - cur]).replaceAll('{a}', P[cur]).replaceAll('{b}', P[1 - cur]));
   }
 
   Widget btn(String t, VoidCallback f, {bool main = false, bool sel = false}) => Padding(
@@ -247,6 +519,15 @@ class _S extends State<Root> {
   Widget h(String t) => Padding(
         padding: const EdgeInsets.only(top: 18, bottom: 6),
         child: Text(t, style: const TextStyle(fontSize: 30, fontFamily: 'Lalezar', color: gold)),
+      );
+
+  Widget chip(int i, String t) => ChoiceChip(
+        label: Text(t),
+        selected: deck == i,
+        onSelected: (_) => setState(() => deck = i),
+        selectedColor: const Color(0x55F0B95A),
+        backgroundColor: const Color(0x14FFFFFF),
+        side: const BorderSide(color: Color(0xFF4A1A2A)),
       );
 
   Widget card(String tg, String t, {bool w = false, Widget? extra}) => Container(
@@ -274,47 +555,82 @@ class _S extends State<Root> {
         ]),
       );
 
+  Widget flipT(Widget w, Animation<double> a) => AnimatedBuilder(
+        animation: a,
+        child: w,
+        builder: (c, ch) => Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .001)
+            ..rotateY((1 - a.value) * pi / 2),
+          child: Opacity(opacity: a.value, child: ch),
+        ),
+      );
+
   Widget body() {
     switch (scr) {
       case 0:
         return Column(children: [
           Image.asset('assets/images/logo.png', width: 120),
           const Text('ليلتنا', style: TextStyle(fontSize: 64, fontFamily: 'Lalezar', color: gold)),
-          const Text('لعبة كروت لشخصين بالغين. ٣٠٠ كارت من الدافي للنار.', style: TextStyle(color: mute)),
+          const Text('لعبة كروت لشخصين بالغين. أكتر من 400 سؤال و500 تحدي في 8 حزم.', style: TextStyle(color: mute)),
           const SizedBox(height: 10),
           const Text('القواعد: أي حد يقول "فاصل" في أي وقت والكل يقف فوراً. التخطي مسموح من غير أسئلة. كل حاجة بالتراضي والاحترام.', style: TextStyle(color: mute, height: 1.7)),
           const SizedBox(height: 14),
           SizedBox(width: double.infinity, child: btn('أنا وشريكي فوق 18 وموافقين', () => go(1), main: true)),
         ]);
       case 1:
-        const names = [['دافي', 'همسات وبوسات ومساج'], ['سخن', 'لمس وخيالات مثيرة'], ['نار', 'جريء جداً'], ['متدرج', 'يسخن مع الوقت']];
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          h('مين بيلعب؟'),
-          TextField(controller: c1, maxLength: 20, decoration: const InputDecoration(hintText: 'اسمك', counterText: '', border: OutlineInputBorder())),
+          Row(children: [
+            h('مين بيلعب؟'),
+            const Spacer(),
+            IconButton(onPressed: () { prev = 1; go(8); }, icon: const Icon(Icons.settings, color: gold)),
+          ]),
+          TextField(controller: c1, maxLength: 20, decoration: InputDecoration(hintText: fem[0] ? 'اسم الشريكة الأولى' : 'اسم الشريك الأول (الراجل)', counterText: '', border: const OutlineInputBorder())),
           const SizedBox(height: 8),
-          TextField(controller: c2, maxLength: 20, decoration: const InputDecoration(hintText: 'اسم شريكك', counterText: '', border: OutlineInputBorder())),
-          h('مستوى الجرأة'),
-          for (var i = 0; i < 4; i++)
-            SizedBox(width: double.infinity, child: btn('${names[i][0]} · ${names[i][1]}', () => setState(() => lvl = i), sel: lvl == i)),
+          TextField(controller: c2, maxLength: 20, decoration: InputDecoration(hintText: fem[1] ? 'اسم الشريكة التانية (البنت)' : 'اسم الشريك التاني', counterText: '', border: const OutlineInputBorder())),
+          SwitchListTile(value: fem[0], onChanged: (v) => setState(() => fem = [v, !v]), title: const Text('اعكس: الأول بنت والتاني راجل')),
+          h('المستوى'),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            chip(-1, '🎲 متدرج'),
+            for (final i in ORDER) chip(i, '${EM[i]} ${NM[i]}'),
+          ]),
+          h('حزم خاصة'),
+          Wrap(spacing: 8, runSpacing: 4, children: [for (final i in [5, 6, 7]) chip(i, '${EM[i]} ${NM[i]}')]),
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(deck < 0 ? 'يبدأ رومانسي ويسخن شوية شوية لحد نار جداً' : DESC[deck], style: const TextStyle(color: mute)),
+          ),
           SwitchListTile(value: choose, onChanged: (v) => setState(() => choose = v), title: const Text('الواحد يختار: سؤال ولا تحدي')),
-          SizedBox(width: double.infinity, child: btn('يلا نولّع', start, main: true)),
+          SizedBox(width: double.infinity, child: btn('يلا نولّع 🔥', () => start(false), main: true)),
+          SizedBox(width: double.infinity, child: btn('الليلة الكاملة 📖 (قصة بـ8 فصول)', () => start(true))),
         ]);
       case 2:
         return Column(children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('الدور على ${P[cur]}', style: const TextStyle(fontSize: 24, fontFamily: 'Lalezar', color: gold)),
-            Text('كارت ${pick ? n + 1 : n} · ${['دافي', 'سخن', 'نار'][lv]}', style: const TextStyle(color: mute)),
+            Text(story ? 'فصل ${min(ch + 1, CH.length)}/${CH.length}' : 'كارت ${pick ? n + 1 : n} · ${EM[lv]} ${NM[lv]}', style: const TextStyle(color: mute)),
           ]),
-          card(tag, txt,
-              w: wild,
-              extra: (!pick && hasTimer)
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 14),
-                      child: timing
-                          ? Text(secs == 0 ? 'خلص الوقت' : '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: const TextStyle(fontSize: 42, fontFamily: 'Lalezar', color: rose))
-                          : OutlinedButton(onPressed: startTimer, child: const Text('ابدأ المؤقت')))
-                  : null),
-          if (pick)
+          if (story) Padding(padding: const EdgeInsets.only(top: 6), child: LinearProgressIndicator(value: ch / CH.length, color: rose, backgroundColor: const Color(0xFF4A1A2A))),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 450),
+            transitionBuilder: flipT,
+            child: KeyedSubtree(
+              key: ValueKey('$n$tag$pick$intro'),
+              child: card(tag, txt,
+                  w: wild,
+                  extra: hasTimer
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 14),
+                          child: timing
+                              ? Text(secs == 0 ? 'خلص الوقت' : '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: const TextStyle(fontSize: 42, fontFamily: 'Lalezar', color: rose))
+                              : OutlinedButton(onPressed: startTimer, child: const Text('ابدأ المؤقت')))
+                      : null),
+            ),
+          ),
+          if (intro)
+            SizedBox(width: double.infinity, child: btn(fin ? 'رجوع للقائمة' : 'يلا نكمل', fin ? () => go(1) : () => draw(), main: true))
+          else if (pick)
             Row(children: [Expanded(child: btn('سؤال', () => draw('س'), main: true)), Expanded(child: btn('تحدي', () => draw('ت'), main: true))])
           else
             Row(children: [
@@ -341,6 +657,22 @@ class _S extends State<Root> {
           if (fav.isEmpty) const Text('لسه مفيش كروت. اضغط ♥ على أي كارت يعجبك.', style: TextStyle(color: mute)),
           for (final f in fav) Container(width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 12), decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFF4A1A2A)))), child: Text(f)),
         ]);
+      case 8:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          h('الإعدادات'),
+          const Text('الخصوصية: غيّر اسم وأيقونة التطبيق على شاشة الموبايل', style: TextStyle(color: mute)),
+          const SizedBox(height: 8),
+          for (var i = 0; i < DIS.length; i++) SizedBox(width: double.infinity, child: btn(DIS[i], () => setDis(i), sel: dis == i)),
+          const SizedBox(height: 8),
+          SizedBox(width: double.infinity, child: btn('مسح المفضلة', clearFav)),
+          h('عن التطبيق'),
+          const Text('ليلتنا · إصدار 2.0', style: TextStyle(color: mute)),
+          const Text('بيشتغل بالكامل من غير إنترنت.', style: TextStyle(color: mute)),
+          const SizedBox(height: 8),
+          const Text('المطور: Zero Dev', style: TextStyle(color: gold, fontSize: 18)),
+          const SelectableText('zerodev.site', style: TextStyle(color: gold, fontSize: 18)),
+          SizedBox(width: double.infinity, child: btn('رجوع', () => go(prev), main: true)),
+        ]);
       default:
         Widget box(String nm, int v) => Expanded(
             child: Container(
@@ -359,18 +691,7 @@ class _S extends State<Root> {
 
   @override
   Widget build(BuildContext context) {
-    if (sp) {
-      return Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(gradient: RadialGradient(colors: [wine, bg], radius: .9, center: Alignment(0, -.2))),
-          child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset('assets/images/logo.png', width: 170),
-            const Text('ليلتنا', style: TextStyle(fontSize: 84, fontFamily: 'Lalezar', color: gold)),
-            const Text('لعبة الأزواج', style: TextStyle(color: mute)),
-          ])),
-        ),
-      );
-    }
+    if (sp) return Splash(onDone: () { if (mounted && sp) setState(() => sp = false); });
     const tabs = [2, 4, 5, 6];
     final nav = tabs.contains(scr);
     return Scaffold(
@@ -378,7 +699,10 @@ class _S extends State<Root> {
           ? AppBar(
               backgroundColor: bg,
               title: Image.asset('assets/images/logo.png', height: 34),
-              actions: [TextButton(onPressed: () => go(3), child: const Text('فاصل', style: TextStyle(color: gold, fontWeight: FontWeight.w800)))],
+              actions: [
+                IconButton(onPressed: () { prev = scr; go(8); }, icon: const Icon(Icons.settings, color: mute)),
+                TextButton(onPressed: () => go(3), child: const Text('فاصل', style: TextStyle(color: gold, fontWeight: FontWeight.w800))),
+              ],
             )
           : null,
       bottomNavigationBar: nav
