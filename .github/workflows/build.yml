@@ -100,12 +100,20 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('pubspec.yaml') }}
           restore-keys: gradle-${{ runner.os }}-
-      - name: Build APK (retries if the Maven server rate-limits)
+      - name: Build APK (retries only on network/Maven errors)
         run: |
-          for i in 1 2 3 4; do
-            flutter build apk --release && exit 0
-            echo "Attempt $i failed, waiting before retry..."
-            sleep $((i * 60))
+          set -o pipefail
+          for i in 1 2 3; do
+            if flutter build apk --release 2>&1 | tee build.log; then
+              exit 0
+            fi
+            if grep -qiE "Could not (resolve|get|head|download)|timed out|connection reset|429|too many requests|premature end|unable to download" build.log; then
+              echo "Network error, attempt $i failed. Retrying..."
+              sleep $((i * 30))
+            else
+              echo "Build failed because of a code error. Not retrying."
+              exit 1
+            fi
           done
           exit 1
       - uses: actions/upload-artifact@v4
