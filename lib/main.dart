@@ -512,7 +512,7 @@ class _S extends State<Root> {
     setState(() => dice = gen(s, true, fem[cur], fem[1 - cur]).replaceAll('{a}', P[cur]).replaceAll('{b}', P[1 - cur]));
   }
 
-  Widget btn(String t, VoidCallback f, {bool main = false, bool sel = false, IconData? ic}) => Padding(
+  Widget btn(String t, VoidCallback f, {bool main = false, bool sel = false, FaIconData? ic}) => Padding(
         padding: const EdgeInsets.all(4),
         child: FilledButton(
           onPressed: f,
@@ -540,7 +540,7 @@ class _S extends State<Root> {
         child: Text(t, style: const TextStyle(fontSize: 30, fontFamily: 'Lalezar', color: gold)),
       );
 
-  Widget chip(int i, String t, IconData ic) => ChoiceChip(
+  Widget chip(int i, String t, FaIconData ic) => ChoiceChip(
         label: Row(mainAxisSize: MainAxisSize.min, children: [FaIcon(ic, size: 14, color: Colors.white), const SizedBox(width: 8), Text(t)]),
         selected: deck == i,
         onSelected: (_) => setState(() => deck = i),
